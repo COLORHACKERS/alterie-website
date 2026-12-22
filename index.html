@@ -18,11 +18,14 @@
 <section class="hero">
 <div class="copy"><div class="label">Independent studio &nbsp; / &nbsp; Texas, USA</div>
 <h1>ALTERIE</h1>
-<p>We design and build apps for personal reflection and tools for creative research.</p>
+<p>We design and build apps for personal use and tools for creatives. At our core, we develop brands.</p>
 <a class="more" href="#work">Explore our work <span aria-hidden="true">↓</span></a></div>
 <svg class="art" aria-hidden="true" viewBox="-300 -300 600 600">
 <defs><linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10382e"/><stop offset=".45" stop-color="#549677"/><stop offset=".72" stop-color="#183831"/><stop offset="1" stop-color="#7ca984"/></linearGradient></defs>
-<g id="weave" fill="none" stroke="url(#ink)" stroke-width="1.3"></g>
+<defs><path id="monogram" d="M-227 207 L-33 -222 Q-29 -231 -19 -231 H19 Q29 -231 33 -222 L227 207 H119 L79 110 H-79 L-119 207 Z M-52 37 H52 L0 -100 Z"/></defs>
+<g id="weave" fill="none" stroke="url(#ink)" stroke-width="1.15" stroke-linejoin="round">
+<use href="#monogram"/>
+</g>
 </svg></section>
 <section id="work"><div class="top"><h2>Selected work</h2><div class="label">01 — 02</div></div>
 <details open><summary><span>OF LIGHT</span><small>iPhone app · In development</small></summary>
@@ -34,12 +37,11 @@
 <footer id="contact"><small>© 2026 ALTERIE LLC</small><a href="mailto:alterieholdings@gmail.com">alterieholdings@gmail.com ↗</a><a href="#home">Back to top ↑</a></footer>
 <script>
 const weave=document.getElementById('weave')
-for(let i=0;i<172;i++){
- const a=i*Math.PI/86, t=1.5*a+.45
- const line=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
- line.setAttribute('rx',108)
- line.setAttribute('ry',38)
- line.setAttribute('transform','rotate('+(a*180/Math.PI)+') translate(157 0) rotate('+(t*180/Math.PI)+')')
+for(let i=1;i<=44;i++){
+ const t=i/44, a=2*Math.PI*t
+ const line=document.createElementNS('http://www.w3.org/2000/svg','use')
+ line.setAttribute('href','#monogram')
+ line.setAttribute('transform','translate('+(16*Math.sin(a))+' '+(12*Math.cos(a))+') rotate('+(12*t-6)+') scale('+(0.94+0.06*Math.cos(a))+')')
  weave.appendChild(line)
 }
 </script></body></html>
