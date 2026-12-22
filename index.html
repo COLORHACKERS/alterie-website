@@ -23,10 +23,7 @@
 <a class="more" href="#work">Explore our work <span aria-hidden="true">↓</span></a></div>
 <svg class="art" aria-hidden="true" viewBox="-300 -300 600 600">
 <defs><linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10382e"/><stop offset=".45" stop-color="#549677"/><stop offset=".72" stop-color="#183831"/><stop offset="1" stop-color="#7ca984"/></linearGradient></defs>
-<defs><path id="monogram" d="M-227 207 L-33 -222 Q-29 -231 -19 -231 H19 Q29 -231 33 -222 L227 207 H119 L79 110 H-79 L-119 207 Z M-52 37 H52 L0 -100 Z"/></defs>
-<g id="weave" fill="none" stroke="url(#ink)" stroke-width="1.15" stroke-linejoin="round">
-<use href="#monogram"/>
-</g>
+<g id="weave" fill="none" stroke="url(#ink)" stroke-width="1.3"></g>
 </svg><button id="motion" hidden>Pause motion</button></section>
 <section id="work"><div class="top"><h2>Selected work</h2><div class="label">01 — 02</div></div>
 <details open><summary><span>OF LIGHT</span><small>iPhone app · In development</small></summary>
@@ -40,33 +37,19 @@
 const weave=document.getElementById('weave')
 const motion=document.getElementById('motion')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const lines=Array.from({length:45},()=>document.createElementNS('http://www.w3.org/2000/svg','path'))
-const tau=2*Math.PI
+const lines=Array.from({length:172},()=>{
+ const line=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
+ line.setAttribute('rx',108)
+ line.setAttribute('ry',38)
+ return line
+})
 function draw(time){
+ const wave=Math.sin(time*.35)
  for(let i=0;i<lines.length;i++){
-  const t=i/(lines.length-1), a=t*tau, phase=a+time*.64
-  const bloom=(1-Math.cos(time*.46))*.5
-  const bend=bloom*(.72+.28*Math.cos(phase))
-  const sway=38*Math.sin(time*.79+a*.7)*bloom
-  const x=16*Math.sin(phase), y=12*Math.cos(phase)
-  const turn=12*t-6+13*bloom*Math.sin(phase+time*.24)
-  const scale=.94+.055*Math.cos(a-time*.53)-.065*bloom
-  // The outer legs bow, the crossbar lifts, and the counter opens like a petal.
-  const path=[
-   'M -227 207',
-   'C',-168-130*bend,76,-107+120*bend+sway,-58,-33+sway,-222+40*bend,
-   'Q',sway,-242-32*bend,33+sway,-222+40*bend,
-   'C',107-120*bend+sway,-58,168+130*bend,76,227,207,
-   'Q',173,207+64*bend,119,207,
-   'Q',99,159+46*bend,79,110,
-   'Q',-sway,110-102*bend,-79,110,
-   'Q',-99,159+46*bend,-119,207,
-   'Q',-173,207+64*bend,-227,207,'Z',
-   'M -52 37 Q',-26-54*bend,-32,sway*.6,-100-20*bend,
-   'Q',26+54*bend,-32,52,37,'Q',0,37+46*bend,-52,37,'Z'
-  ]
-  lines[i].setAttribute('d',path.join(' '))
-  lines[i].setAttribute('transform','translate('+x+' '+y+') rotate('+turn+') scale('+scale+')')
+  const a=i*Math.PI/86
+  const t=1.5*a+.45+.34*Math.sin(time*.42)+.16*wave*Math.cos(3*a+time*.22)
+  const radius=157+9*wave*Math.sin(3*a-time*.28)
+  lines[i].setAttribute('transform','rotate('+(a*180/Math.PI)+') translate('+radius+' 0) rotate('+(t*180/Math.PI)+')')
  }
 }
 draw(0)
